@@ -1,0 +1,56 @@
+<ion-content class="ion-padding">
+
+  <div class="form-card">
+
+    <!-- BLOOD GROUP -->
+    <ion-item>
+      <ion-label position="stacked">Blood Group</ion-label>
+      <ion-select [(ngModel)]="form.blood_group" (ionChange)="loadDonors()">
+        <ion-select-option *ngFor="let b of bloods" [value]="b">
+          {{ b }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- PRIORITY -->
+    <ion-item lines="none">
+      <ion-label>Priority</ion-label>
+    </ion-item>
+
+    <ion-segment [(ngModel)]="form.priority" (ionChange)="loadDonors()" color="danger">
+
+      <ion-segment-button value="Immediate">
+        🚨 Immediate
+      </ion-segment-button>
+
+      <ion-segment-button value="Soon">
+        ⚠️ Soon
+      </ion-segment-button>
+
+      <ion-segment-button value="Not Immediate">
+        🕓 Not Immediate
+      </ion-segment-button>
+
+    </ion-segment>
+
+  </div>
+
+  <!-- 🔥 DONOR LIST -->
+  <div *ngIf="availableDonors.length > 0">
+
+    <h3 style="margin-top:15px;">Available Donors</h3>
+
+    <ion-card *ngFor="let d of availableDonors">
+      <ion-card-content>
+
+        <h2>{{ d.name }}</h2>
+        <p>🩸 {{ d.blood_group }}</p>
+        <p>📞 {{ d.phone }}</p>
+        <p>📍 {{ d.city }}</p>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

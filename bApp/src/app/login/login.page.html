@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar class="blood-toolbar">
+
+    <ion-title class="center-title">
+      Blood Donation App
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h2 class="title">Login</h2>
+
+      <!-- 👤 Username -->
+      <ion-item fill="outline">
+        <ion-label position="floating">Username</ion-label>
+        <ion-input [(ngModel)]="username" name="username"></ion-input>
+      </ion-item>
+
+      <!-- 🔒 Password -->
+      <ion-item fill="outline">
+        <ion-label position="floating">Password</ion-label>
+        <ion-input 
+          type="password"
+          [(ngModel)]="password"
+          name="password">
+        </ion-input>
+      </ion-item>
+
+      <!-- 🚀 Button -->
+     <ion-button expand="block" color="primary" (click)="login()">
+      Login
+    </ion-button>
+
+      <p class="new-user" (click)="goToRegister()">
+        New user?
+      </p>
+
+    </div>
+
+  </div>
+
+</ion-content>

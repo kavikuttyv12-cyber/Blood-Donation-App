@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Home</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToDonors()">Donors</ion-button>
+      <ion-button (click)="goToPatients()">Patients</ion-button>
+      <ion-button (click)="goToBloodRequest()">Blood-Request</ion-button>
+      <ion-button color="light" (click)="logout()">Logout</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="bg">
+
+  <!-- Hero Section -->
+  <div class="hero-section fade-in delay1">
+    <h1>Blood Donation Awareness 🩸</h1>
+    <p>
+      Every day, many patients depend on blood for surgeries, accidents, and treatments.
+      A single donation can save up to three lives.
+    </p>
+    <ion-button expand="block" color="danger" (click)="goToDonors()">
+      Become a Donor
+    </ion-button>
+  </div>
+
+  <!-- Awareness Cards -->
+  <div class="cards-container">
+    <ion-card class="fade-in delay2 awareness-card">
+      <ion-card-header>
+        <ion-card-title>Why Donate?</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Donating blood is safe and simple. Your body quickly replaces the donated blood, 
+        making it a healthy and life-saving habit.
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="fade-in delay3 awareness-card">
+      <ion-card-header>
+        <ion-card-title>Impact</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        A single donation can save up to three lives. Hospitals rely completely on donors.
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="fade-in delay3 awareness-card">
+      <ion-card-header>
+        <ion-card-title>Quote</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <span class="heart-icon">❤️</span>
+        Donate Blood, Save Lives
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

@@ -1,0 +1,128 @@
+<ion-header>
+  <ion-toolbar class="blood-toolbar">
+
+    <ion-title class="center-title">
+      Blood Donation App
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+
+  <div class="register-container">
+    <div class="register-card">
+
+      <h2 class="title">Register</h2>
+
+      <!-- 👤 Name -->
+      <ion-item>
+        <ion-label position="floating">Name</ion-label>
+        <ion-input [(ngModel)]="name" name="name"></ion-input>
+      </ion-item>
+
+      <!-- 📧 Email -->
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input type="email" [(ngModel)]="email" name="email"></ion-input>
+      </ion-item>
+
+      <!-- 📞 Phone -->
+      <ion-item>
+        <ion-label position="floating">Phone Number</ion-label>
+        <ion-input type="tel" [(ngModel)]="phone" name="phone"></ion-input>
+      </ion-item>
+
+      <!-- 📞 Alt Phone -->
+      <ion-item>
+        <ion-label position="floating">Alternate Phone</ion-label>
+        <ion-input type="tel" [(ngModel)]="altPhone" name="altPhone"></ion-input>
+      </ion-item>
+
+      <!-- 🩸 Blood -->
+      <ion-item>
+        <ion-label position="floating">Blood Group</ion-label>
+        <ion-select [(ngModel)]="bloodGroup" name="bloodGroup">
+          <ion-select-option value="A+">A+</ion-select-option>
+          <ion-select-option value="A-">A-</ion-select-option>
+          <ion-select-option value="B+">B+</ion-select-option>
+          <ion-select-option value="B-">B-</ion-select-option>
+          <ion-select-option value="O+">O+</ion-select-option>
+          <ion-select-option value="O-">O-</ion-select-option>
+          <ion-select-option value="AB+">AB+</ion-select-option>
+          <ion-select-option value="AB-">AB-</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- 👥 Role -->
+      <ion-item>
+        <ion-label position="floating">Role</ion-label>
+        <ion-select [(ngModel)]="role" name="role">
+          <ion-select-option value="donor">Donor</ion-select-option>
+          <ion-select-option value="patient">Patient</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+    <ion-item *ngIf="role === 'donor'">
+      <ion-label position="stacked">Last Donate Date</ion-label>
+      <ion-datetime
+      presentation="date"
+      [(ngModel)]="lastDonateDate"
+      name="lastDonateDate">
+      </ion-datetime>
+    </ion-item>
+
+      <!-- 🎂 Date of Birth -->
+      <ion-item>
+        <ion-label position="floating">Date of Birth</ion-label>
+        <ion-input 
+          type="date"
+          [(ngModel)]="dob"
+          name="dob"
+          (ionChange)="calculateAge()">
+        </ion-input>
+      </ion-item>
+
+      <!-- 🔢 Age -->
+      <ion-item>
+        <ion-label position="floating">Age</ion-label>
+        <ion-input 
+          type="number"
+          [(ngModel)]="age"
+          name="age"
+          readonly>
+        </ion-input>
+      </ion-item>
+
+      <!-- 📍 Address -->
+      <ion-item>
+        <ion-label position="floating">Address</ion-label>
+        <ion-textarea [(ngModel)]="address" name="address"></ion-textarea>
+      </ion-item>
+
+      <!-- 🏙️ City -->
+      <ion-item>
+        <ion-label position="floating">City</ion-label>
+        <ion-input [(ngModel)]="city" name="city"></ion-input>
+      </ion-item>
+
+      <!-- 🏞️ State -->
+      <ion-item>
+        <ion-label position="floating">State</ion-label>
+        <ion-input [(ngModel)]="state" name="state"></ion-input>
+      </ion-item>
+
+      <!-- 📮 Pincode -->
+      <ion-item>
+        <ion-label position="floating">Pincode</ion-label>
+        <ion-input type="text" [(ngModel)]="pincode" name="pincode"></ion-input>
+      </ion-item>
+
+      <!-- 🚀 Button -->
+      <ion-button expand="block" (click)="register()">
+        Register
+      </ion-button>
+
+    </div>
+  </div>
+
+</ion-content>

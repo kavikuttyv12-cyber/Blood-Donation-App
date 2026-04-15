@@ -1,0 +1,49 @@
+<app-header [pageTitle]="'Patients'"></app-header>
+
+<ion-content>
+
+  <div class="table-container">
+
+    <table class="responsive-table">
+
+      <!-- HEADER -->
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Alt Phone</th>
+          <th>Blood</th>
+          <th>Role</th>
+          <th>DOB</th>
+          <th>Age</th>
+          <th>Address</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Pincode</th>
+        </tr>
+      </thead>
+
+      <!-- DATA -->
+      <tbody>
+        <tr *ngFor="let p of patients">
+          <td data-label="Name">{{ p.name }}</td>
+          <td data-label="Email">{{ p.email }}</td>
+          <td data-label="Phone">{{ p.phone }}</td>
+          <td data-label="Alt Phone">{{ p.alt_phone }}</td>
+          <td data-label="Blood">{{ p.blood_group }}</td>
+          <td data-label="Role">{{ p.role }}</td>
+          <td data-label="DOB">{{ p.dob }}</td>
+          <td data-label="Age">{{ p.age }}</td>
+          <td data-label="Address">{{ p.address }}</td>
+          <td data-label="City">{{ p.city }}</td>
+          <td data-label="State">{{ p.state }}</td>
+          <td data-label="Pincode">{{ p.pincode }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</ion-content>

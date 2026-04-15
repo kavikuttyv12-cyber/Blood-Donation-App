@@ -1,0 +1,89 @@
+/* SCROLL */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* TABLE */
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+/* HEADER */
+.responsive-table th {
+  background: #eb445a; /* 🔥 patient color */
+  color: #fff;
+  padding: 10px;
+  border: 1px solid #000;
+  text-align: left;
+}
+
+/* DATA */
+.responsive-table td {
+  padding: 10px;
+  border: 1px solid #000;
+}
+
+/* HOVER */
+.responsive-table tr:hover {
+  background: #f9f9f9;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table tr {
+    margin-bottom: 15px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+  }
+
+  .responsive-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    border: none;
+  }
+
+  .responsive-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    font-weight: bold;
+    text-align: left;
+  }
+}
+
+.title-flex {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start; 
+}
+
+.title-flex ion-icon {
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+.title-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

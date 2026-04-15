@@ -1,0 +1,126 @@
+<app-header [pageTitle]="'Donors'"></app-header>
+
+<ion-content>
+
+  <div class="table-container">
+
+    <table class="responsive-table">
+
+      <!-- HEADER -->
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Alt Phone</th>
+          <th>Blood</th>
+          <th>Role</th>
+          <th>Last Donate</th>
+          <th>DOB</th>
+          <th>Age</th>
+          <th>Address</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Pincode</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <!-- DATA -->
+      <tbody>
+        <tr *ngFor="let d of donors">
+          <td>{{ d.name }}</td>
+          <td>{{ d.email }}</td>
+          <td>{{ d.phone }}</td>
+          <td>{{ d.alt_phone }}</td>
+          <td>{{ d.blood_group }}</td>
+          <td>{{ d.role }}</td>
+          <td>{{ d.last_donate_date | date:'dd-MM-yyyy' }}</td>
+          <td>{{ d.dob }}</td>
+          <td>{{ d.age }}</td>
+          <td>{{ d.address }}</td>
+          <td>{{ d.city }}</td>
+          <td>{{ d.state }}</td>
+          <td>{{ d.pincode }}</td>
+          <td>
+            <ion-button fill="clear" (click)="viewUser(d)">
+              <ion-icon name="eye-outline"></ion-icon>
+            </ion-button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</ion-content>
+
+<ion-modal [isOpen]="isModalOpen" class="custom-modal">
+  <ng-template>
+
+    <!-- HEADER -->
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>
+          <div class="title-wrapper">
+            <ion-icon name="heart-outline"></ion-icon>
+            <span>Donor Details</span>
+          </div>
+        </ion-title>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" (click)="closeModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <!-- CONTENT -->
+    <ion-content *ngIf="selectedUser" class="ion-padding">
+
+      <div class="card">
+
+        <ion-item>
+          <ion-label position="stacked">Name</ion-label>
+          <ion-input [value]="selectedUser.name" disabled></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input [value]="selectedUser.email" disabled></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Phone</ion-label>
+          <ion-input [value]="selectedUser.phone" disabled></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Blood Group</ion-label>
+          <ion-input [value]="selectedUser.blood_group" disabled></ion-input>
+        </ion-item>
+
+        <!-- 🔥 EDIT FIELD -->
+        <ion-item class="date-field">
+          <ion-label position="stacked">Last Donate Date</ion-label>
+          <ion-datetime
+            presentation="date"
+            [(ngModel)]="selectedUser.last_donate_date">
+          </ion-datetime>
+        </ion-item>
+
+      </div>
+
+      <!-- BUTTON -->
+      <div class="btn-container">
+        <ion-button expand="block" color="success" (click)="updateDonateDate()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Update
+        </ion-button>
+      </div>
+
+    </ion-content>
+
+  </ng-template>
+</ion-modal>

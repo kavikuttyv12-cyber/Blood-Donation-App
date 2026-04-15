@@ -1,0 +1,35 @@
+.splash-container {
+  --background:white;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex-direction: column;
+}
+
+.logo {
+  width: 400px;
+  display: block;
+  border-radius: 50%;
+  background: white;
+  padding: 10px;
+  margin-bottom: 0px;
+  animation: zoomLoop 4s ease-in-out infinite;
+}
+
+@keyframes zoomLoop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }  
+  100% { transform: scale(1); }
+}
+
+.title {
+  position: relative;
+  top: -120px;
+  font-size: 24px;
+  font-weight: bold;
+  color: black;
+}
